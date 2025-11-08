@@ -35,3 +35,16 @@ def solve_key_page(sequence: list[int]) -> int:
         # 若序列长度>2，保留中间元素（首尾之间的所有元素）
         new_sequence.extend(sequence[1:-1])
     return solve_key_page(new_sequence)
+
+if __name__ == "__main__":
+    STUDENT_NAME = "Guozhiyuan"  
+    STUDENT_ID = "50034142"    
+        
+soul_num = calculate_soul_number(STUDENT_ID)
+print(f"{soul_num}")
+                       
+destiny_seq = generate_destiny_sequence(STUDENT_NAME, soul_num)
+print(f"{destiny_seq}")
+                  
+key_page = solve_key_page(destiny_seq)
+print(f"{key_page}")
