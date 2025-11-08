@@ -24,3 +24,14 @@ def generate_destiny_sequence(name: str, soul_number: int) -> list[int]:
             # 乘以灵魂数字，加入序列
             destiny_seq.append(char_order * soul_number)
     return destiny_seq
+
+def solve_key_page(sequence: list[int]) -> int:
+    
+    if len(sequence) == 1:
+        return sequence[0]
+    # 递归条件
+    new_sequence = [sequence[0] + sequence[-1]]  
+    if len(sequence) > 2:
+        # 若序列长度>2，保留中间元素（首尾之间的所有元素）
+        new_sequence.extend(sequence[1:-1])
+    return solve_key_page(new_sequence)
