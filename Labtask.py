@@ -11,4 +11,16 @@ def calculate_soul_number(student_id: str) -> int:
         current_sum = sum_digits([int(d) for d in str(current_sum)])
     return current_sum
 
-
+def generate_destiny_sequence(name: str, soul_number: int) -> list[int]:
+    
+    destiny_seq = []
+    # 处理姓名
+    processed_name = name.replace(" ", "").lower()
+    
+    for char in processed_name:
+        if char.isalpha():
+            # 计算字母顺序（a=1, b=2, ..., z=26）
+            char_order = ord(char) - ord('a') + 1
+            # 乘以灵魂数字，加入序列
+            destiny_seq.append(char_order * soul_number)
+    return destiny_seq
